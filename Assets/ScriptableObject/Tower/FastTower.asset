@@ -14,6 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   range: 2
   shootInterval: 0.2
-  projectileSpeed: 12
+  projectileSpeed: 20
   projectileDuration: 2
+  projectileSize: 0
   damage: 1
+  cost: 20
+  sprite: {fileID: -7527128551914786183, guid: 522abf3f59881df46b84eb7d95ce3471, type: 3}
+  prefab: {fileID: 89519153932668507, guid: a2b9ff9e311edbc4ea112176c3eda890, type: 3}
+  upgradeCost: 100
+  damageMultiplier: 2
+  shootIntervalMultiplier: 0.5

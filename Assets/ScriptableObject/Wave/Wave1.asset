@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
   enemyType: 0
   spawnInterval: 1
-  enemiesPerWave: 10
+  enemiesPerWave: 5

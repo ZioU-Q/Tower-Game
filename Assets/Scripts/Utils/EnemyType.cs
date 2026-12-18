@@ -4,6 +4,7 @@ public enum EnemyType
 {
     White,
     Red,
-    Green
+    Green,
+    Boss
 
 }

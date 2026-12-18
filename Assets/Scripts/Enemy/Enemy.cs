@@ -1,11 +1,21 @@
 using System;
 using UnityEngine;
+using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
+    private bool _isBurning = false;
+    private float _burnDamagePerSecond;
+    private Coroutine _burnCoroutine;
+
     [Header("移动设置")]
     [SerializeField] private EnemyData data;
     public EnemyData Data => data;
+
+    [Header("类型设置")]
+    [Tooltip("勾选后关闭炮塔转向逻辑，并启用左右镜像翻转（Boss 用）")]
+    [SerializeField] private bool isBoss = false;
+    public bool IsBoss => isBoss;
 
     public static event Action<EnemyData> OnEnemyReachedEnd;
     public static event Action<Enemy> OnEnemyDestroyed;
@@ -24,20 +34,26 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private Transform healthBar;
     private Vector3 _healthBarOriginalScale;
-
+    private bool _hasBeenCounted = false;
 
     private bool _isFirstTurn = true;
 
-    // ★ 新增：缓存炮塔的初始本地旋转，用于回收时还原
     private Quaternion _turretInitialLocalRotation;
+
+   
+    private Vector3 _originalLocalScale;  //镜像反转
+    private bool _facingRight = true;      
 
     private void Awake()
     {
         _currentPath = GameObject.Find("Path").GetComponent<Path>();
         _healthBarOriginalScale = healthBar.localScale;
 
-        // ★ 新增：记录炮塔在预制体上的原始朝向（只记录一次）
-        if (turret != null)
+       
+        _originalLocalScale = transform.localScale;
+        _facingRight = true;
+
+        if (!isBoss && turret != null)
         {
             _turretInitialLocalRotation = turret.localRotation;
         }
@@ -49,15 +65,27 @@ public class Enemy : MonoBehaviour
         _targetPosition = _currentPath.GetPosition(_currentWaypoint);
 
         _isFirstTurn = true;
+
+        
+        if (isBoss)
+        {
+            _facingRight = true;
+            transform.localScale = _originalLocalScale;
+        }
     }
 
     void Update()
     {
-        // 1. 移动逻辑
+        if (_hasBeenCounted) return;
+
         transform.position = Vector3.MoveTowards(transform.position, _targetPosition, data.speed * Time.deltaTime);
 
-        // 2. 炮塔转向逻辑
-        if (turret != null)
+       
+        if (isBoss)
+        {
+            UpdateBossFacing();
+        }
+        else if (turret != null)
         {
             Vector3 direction = _targetPosition - transform.position;
 
@@ -80,7 +108,6 @@ public class Enemy : MonoBehaviour
             }
         }
 
-        // 3. 距离判定与切换路点
         float relativeDistance = (transform.position - _targetPosition).magnitude;
         if (relativeDistance < 0.1f)
         {
@@ -91,7 +118,7 @@ public class Enemy : MonoBehaviour
             }
             else
             {
-                // ★ 核心修改：到达终点，先通知并重置状态，再回收
+                _hasBeenCounted = true;
                 OnEnemyReachedEnd?.Invoke(data);
                 ResetState();
                 gameObject.SetActive(false);
@@ -99,7 +126,33 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    // ★ 改进：回收前统一还原运行时状态
+    /// <summary>
+    /// 【新增】根据水平移动方向翻转 Boss 朝向
+    /// 初始朝右（localScale.x 为正），向左移动时镜像
+    /// </summary>
+    private void UpdateBossFacing()
+    {
+        float deltaX = _targetPosition.x - transform.position.x;
+
+        
+        if (Mathf.Abs(deltaX) < 0.01f) return;
+
+        bool shouldFaceRight = deltaX > 0;
+
+        
+        if (shouldFaceRight != _facingRight)
+        {
+            _facingRight = shouldFaceRight;
+
+            Vector3 scale = _originalLocalScale;
+            
+            scale.x = _facingRight
+                ? Mathf.Abs(_originalLocalScale.x)
+                : -Mathf.Abs(_originalLocalScale.x);
+            transform.localScale = scale;
+        }
+    }
+
     private void ResetState()
     {
         _currentWaypoint = 0;
@@ -109,23 +162,23 @@ public class Enemy : MonoBehaviour
         _lives = 0f;
         _maxlives = 0f;
 
-        // 先将血条还原为满血外观，再隐藏敌人
         if (healthBar != null)
         {
             healthBar.localScale = _healthBarOriginalScale;
         }
 
-        // 先还原车体朝向，再还原炮塔相对车体的初始朝向
         transform.rotation = Quaternion.identity;
 
-        if (turret != null)
+        
+        if (isBoss)
         {
-            turret.localRotation = _turretInitialLocalRotation;
+            _facingRight = true;
+            transform.localScale = _originalLocalScale;
         }
 
-        // 确保炮塔的子物体同步更新世界变换
-        if (turret != null)
+        if (!isBoss && turret != null)
         {
+            turret.localRotation = _turretInitialLocalRotation;
             turret.Rotate(0f, 0f, 0f);
         }
 
@@ -137,12 +190,14 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        if (_hasBeenCounted) return;
         _lives -= damage;
         _lives = Math.Max(_lives, 0);
         UpdateHealthBar();
 
         if (_lives <= 0)
         {
+            _hasBeenCounted = true;
             OnEnemyDestroyed?.Invoke(this);
             ResetState();
             gameObject.SetActive(false);
@@ -151,6 +206,8 @@ public class Enemy : MonoBehaviour
 
     private void UpdateHealthBar()
     {
+        if (_maxlives <= 0f) return;
+
         float healthPercent = _lives / _maxlives;
         Vector3 scale = _healthBarOriginalScale;
         scale.x = _healthBarOriginalScale.x * healthPercent;
@@ -159,8 +216,42 @@ public class Enemy : MonoBehaviour
 
     public void Initialize(float healthMultiplier)
     {
+        _hasBeenCounted = false;
         _maxlives = data.lives * healthMultiplier;
         _lives = _maxlives;
         UpdateHealthBar();
+    }
+
+    /// <summary>
+    /// 施加灼烧效果
+    /// </summary>
+    public void ApplyBurn(float duration, float damagePerSecond)
+    {
+        if (_isBurning)
+        {
+            StopCoroutine(_burnCoroutine);
+        }
+
+        _burnDamagePerSecond = damagePerSecond;
+        _burnCoroutine = StartCoroutine(BurnCoroutine(duration));
+    }
+
+    private IEnumerator BurnCoroutine(float duration)
+    {
+        _isBurning = true;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            float totalDamage = _burnDamagePerSecond * elapsed;
+
+            TakeDamage(_burnDamagePerSecond * Time.deltaTime);
+
+            yield return null;
+        }
+
+        _isBurning = false;
     }
 }

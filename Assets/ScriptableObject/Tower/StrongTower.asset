@@ -12,9 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acae283185313b24bb489b6d3d2732a1, type: 3}
   m_Name: StrongTower
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  range: 10
-  shootInterval: 1
+  range: 9
+  shootInterval: 2
   projectileSpeed: 8
   projectileDuration: 2
   projectileSize: 0
-  damage: 5
+  damage: 10
+  cost: 50
+  sprite: {fileID: 7982493927339440934, guid: dc24ab44b5844c647846d2052d59ca5e, type: 3}
+  prefab: {fileID: 89519153932668507, guid: 0902f023848792d489eca5566026ac8e, type: 3}
+  upgradeCost: 100
+  damageMultiplier: 2
+  shootIntervalMultiplier: 0.5

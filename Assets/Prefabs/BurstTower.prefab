@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 34675851546574972}
   m_Layer: 0
   m_Name: BurstTower
-  m_TagString: Untagged
+  m_TagString: Tower
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 89519153932668507}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.5069764, w: 0.86195993}
   m_LocalPosition: {x: -3.93, y: 0.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -82,9 +82,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -5523200255659422277, guid: 3f5aa2f5ebb51b34aa5671dfab1d5d3b, type: 3}
+  m_Sprite: {fileID: 1794156156011899971, guid: 5d87354b9a735284eb0dd8a51efa0fe1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,10 +107,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2fd5dc5973147e4d9cf617ea958199a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower
-  data: {fileID: 11400000, guid: dc1ca196ba696bc49a49f0b9a7a15eac, type: 2}
+  data: {fileID: 11400000, guid: e6ee40e0a320a1649a784e09c0ade471, type: 2}
   turret: {fileID: 0}
   firePoint: {fileID: 0}
   turretOffsetAngle: -90
+  isUpgraded: 0
 --- !u!114 &6857636021320313492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,7 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcc9f335835aa524c8f1f91c2db10b62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPooler
-  prefabs: {fileID: 5093746722363623642, guid: 4c73f4bc10ac5e245a99c5c2cea8d7dd, type: 3}
+  prefabs: {fileID: 2698584772479560860, guid: 043e3d07f805bcd43a775e628af71995, type: 3}
   poolSize: 5
 --- !u!58 &34675851546574972
 CircleCollider2D:

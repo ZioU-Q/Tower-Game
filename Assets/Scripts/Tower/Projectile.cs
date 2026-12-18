@@ -2,6 +2,16 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
+    [Header("火焰设置（仅勾选后生效）")]
+    [Tooltip("是否附加灼烧效果（勾选后命中敌人会附加3秒持续伤害）")]
+    [SerializeField] private bool useFire = false;
+
+    [Tooltip("灼烧持续时间（秒）")]
+    [SerializeField] private float burnDuration = 3f;
+
+    [Tooltip("灼烧每秒伤害")]
+    [SerializeField] private float burnDamagePerSecond = 0.5f;
+
     [Header("追踪设置（仅勾选后生效）")]
     [Tooltip("是否开启追踪（普通子弹不勾，火箭弹勾上）")]
     [SerializeField] private bool useHoming = false;
@@ -18,7 +28,11 @@ public class Projectile : MonoBehaviour
     private TowerData _data;
     private Vector3 _shootDirection;
     private float _projectileDuration;
-    private Transform _target; // 追踪目标
+    private Transform _target; 
+
+    
+    private float _damageOverride;
+    
 
     private void Update()
     {
@@ -48,7 +62,7 @@ public class Projectile : MonoBehaviour
 
     private void HomingMove()
     {
-        // 如果还没锁定目标，或者目标已经死了（被销毁），就重新找
+        
         if (_target == null)
         {
             FindFirstTarget();
@@ -58,19 +72,19 @@ public class Projectile : MonoBehaviour
 
         if (_target != null)
         {
-            // 1. 计算朝向目标中心的方向
+            
             Vector2 toTarget = (Vector2)_target.position - (Vector2)transform.position;
 
-            // 2. 瞬间转向，直接朝向目标中心
+            
             float angle = Mathf.Atan2(toTarget.y, toTarget.x) * Mathf.Rad2Deg + spriteOffsetAngle;
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
-            // 3. 朝当前正前方（弹头方向）飞行
+            
             moveDir = transform.right;
         }
         else
         {
-            // 没找到目标，保持原方向直飞
+            
             moveDir = _shootDirection;
         }
 
@@ -101,7 +115,13 @@ public class Projectile : MonoBehaviour
             Enemy enemy = collision.GetComponent<Enemy>();
             if (enemy != null)
             {
-                enemy.TakeDamage(_data.damage);
+               
+                enemy.TakeDamage(GetFinalDamage());
+                
+            }
+            if (useFire)
+            {
+                enemy.ApplyBurn(burnDuration, burnDamagePerSecond);
             }
 
             _target = null;
@@ -109,21 +129,40 @@ public class Projectile : MonoBehaviour
         }
     }
 
+   
+    /// <summary>
+    /// 优先使用炮塔传入的覆盖伤害（升级后的伤害），否则回退到数据表数值
+    /// </summary>
+    private float GetFinalDamage()
+    {
+        return _damageOverride > 0f ? _damageOverride : _data.damage;
+    }
+
+    // =============================================================
+
     private void OnDisable()
     {
         _target = null;
+        
+        
     }
 
-    public void Shoot(TowerData data, Vector3 shootDirection)
+    /// <summary>
+    /// 发射子弹
+    /// </summary>
+    /// <param name="data">炮塔数据</param>
+    /// <param name="shootDirection">发射方向</param>
+    /// <param name="damageOverride">伤害覆盖（炮塔升级后传入实际伤害，不传则用 data.damage）</param>
+    public void Shoot(TowerData data, Vector3 shootDirection, float damageOverride = 0f)
     {
         _data = data;
         _shootDirection = shootDirection;
         _projectileDuration = _data.projectileDuration;
-
-        // 【核心修改】无论是不是追踪弹，出生瞬间都立刻对准敌人/发射方向
+        _damageOverride = damageOverride;   
+        
         if (useHoming)
         {
-            // 火箭弹：出生瞬间立刻找目标，并把头部对准它
+            
             FindFirstTarget();
 
             if (_target != null)
@@ -134,14 +173,14 @@ public class Projectile : MonoBehaviour
             }
             else
             {
-                // 万一出生瞬间没找到目标，先朝向炮管方向
+                
                 float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg + spriteOffsetAngle;
                 transform.rotation = Quaternion.Euler(0f, 0f, angle);
             }
         }
         else
         {
-            // 普通子弹：直接朝向发射方向
+            
             float angle = Mathf.Atan2(shootDirection.y, shootDirection.x) * Mathf.Rad2Deg + spriteOffsetAngle;
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }

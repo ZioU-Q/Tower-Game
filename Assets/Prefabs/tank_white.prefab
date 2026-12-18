@@ -83,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3167429139217720965, guid: 4798d1c91d974594eb8c3cacea1cd764, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -174,8 +174,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00040419897, y: 0.027482152}
-  m_Radius: 0.16
+  m_Offset: {x: -0.00040419897, y: 0.0119246645}
+  m_Radius: 0.2174952
 --- !u!1 &4632598213807433510
 GameObject:
   m_ObjectHideFlags: 0
@@ -257,7 +257,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: f0c1425b44e7039479c0e7153ca59167, type: 3}
+  m_Sprite: {fileID: 5972140380756631857, guid: 7d2c5f013a101ae41be75e441bbb1ae5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 34675851546574972}
   m_Layer: 0
   m_Name: FastTower
-  m_TagString: Untagged
+  m_TagString: Tower
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7527128551914786183, guid: 522abf3f59881df46b84eb7d95ce3471, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -111,6 +111,7 @@ MonoBehaviour:
   turret: {fileID: 0}
   firePoint: {fileID: 0}
   turretOffsetAngle: -90
+  isUpgraded: 0
 --- !u!114 &6857636021320313492
 MonoBehaviour:
   m_ObjectHideFlags: 0

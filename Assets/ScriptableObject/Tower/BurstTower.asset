@@ -13,7 +13,14 @@ MonoBehaviour:
   m_Name: BurstTower
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   range: 2
-  shootInterval: 0.2
-  projectileSpeed: 12
+  shootInterval: 0.03
+  projectileSpeed: 30
   projectileDuration: 2
-  damage: 1
+  projectileSize: 0
+  damage: 0.1
+  cost: 50
+  sprite: {fileID: 1794156156011899971, guid: 5d87354b9a735284eb0dd8a51efa0fe1, type: 3}
+  prefab: {fileID: 89519153932668507, guid: e219d9d9709c4c743b54bd2c8e8a9b3e, type: 3}
+  upgradeCost: 100
+  damageMultiplier: 2
+  shootIntervalMultiplier: 0.5
