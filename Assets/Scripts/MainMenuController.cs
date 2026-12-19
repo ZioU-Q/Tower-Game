@@ -69,7 +69,7 @@ public class MainMenuController : MonoBehaviour
 
     public void StartNewgame()
     {
-        SceneManager.LoadScene("Level 1");
+        SceneManager.LoadScene("Story");
     }
 
     public void QuitGame()

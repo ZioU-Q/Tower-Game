@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: E_Red
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   lives: 5
-  speed: 4
+  speed: 6
   damage: 10
   resourceReward: 10

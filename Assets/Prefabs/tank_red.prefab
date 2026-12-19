@@ -109,8 +109,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   data: {fileID: 11400000, guid: 08fa03a488918c849b633e54202155a6, type: 2}
+  isBoss: 0
   turret: {fileID: 7246011885097833281}
-  turretRotateSpeed: 2.5
+  turretRotateSpeed: 8
   turretInitialAngleOffset: 90
   healthBar: {fileID: 5069079887249640677}
 --- !u!50 &-2256777196044273496

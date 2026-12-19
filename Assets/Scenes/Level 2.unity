@@ -3321,15 +3321,15 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8856270928520127481, guid: 609dcbf27f127b84f9f6010570287fcc, type: 3}
+  m_Sprite: {fileID: 8856270928520127481, guid: 6a0d119c8d45aef448463cd9aec8d68a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.7, y: 0.58}
+  m_Size: {x: 15.09, y: 9.6}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &1804521423 stripped

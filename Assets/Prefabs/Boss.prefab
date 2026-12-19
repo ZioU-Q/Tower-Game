@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: -212203107461220646}
   - component: {fileID: -216089874903229083}
   - component: {fileID: 3878705622546790860}
-  - component: {fileID: -6741677217484493353}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Enemy
@@ -85,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2958602087534719624, guid: ec9a2ccc28e7b75439da927451a5a808, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -195,29 +194,13 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: -0.008616924, y: 1.4574537}
   m_Size: {x: 1.1587019, y: 3.0691624}
   m_Direction: 0
---- !u!114 &-6741677217484493353
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3015335535144695355}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6d37f52799aef14ea14e6200a20a2c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossTower
-  attackRange: 5
-  attackInterval: 5
-  firePoint: {fileID: 1985550658521589692}
-  destroyBullet: {fileID: 5093746722363623642, guid: bf175aeb5b3eb8f4b9d5e8a05c434ae8, type: 3}
 --- !u!1 &4632598213807433510
 GameObject:
   m_ObjectHideFlags: 0

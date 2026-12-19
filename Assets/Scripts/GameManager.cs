@@ -11,7 +11,7 @@ public class GameManager:MonoBehaviour
     public static event Action<int> OnResourcesChanged;
 
     private int _lives=20;
-    private int _resources = 40;
+    private int _resources = 50;
     public int Resources=>_resources;
 
     private float _gameSpeed = 1f;

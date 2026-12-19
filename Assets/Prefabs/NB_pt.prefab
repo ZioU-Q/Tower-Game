@@ -107,9 +107,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e94240398ea63364d9f3bb1b0b79b6c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  useFire: 0
+  burnDuration: 3
+  burnDamagePerSecond: 0.01
   useHoming: 1
   enemyTag: Enemy
-  searchRadius: 30
+  searchRadius: 9
   spriteOffsetAngle: 0
 --- !u!50 &4175619963253697021
 Rigidbody2D:

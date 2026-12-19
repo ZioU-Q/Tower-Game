@@ -112,6 +112,8 @@ MonoBehaviour:
   firePoint: {fileID: 0}
   turretOffsetAngle: -90
   isUpgraded: 0
+  upgradedSprite: {fileID: -7520234987699797501, guid: d50f542fb40f4c04993824f691ea173f, type: 3}
+  upgradedTurretSprite: {fileID: 0}
 --- !u!114 &6857636021320313492
 MonoBehaviour:
   m_ObjectHideFlags: 0

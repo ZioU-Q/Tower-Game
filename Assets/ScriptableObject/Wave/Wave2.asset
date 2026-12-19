@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Wave2
   m_EditorClassIdentifier: Assembly-CSharp::WaveData
   enemyType: 1
-  spawnInterval: 3
+  spawnInterval: 2
   enemiesPerWave: 5

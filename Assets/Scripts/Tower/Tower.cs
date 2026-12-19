@@ -4,10 +4,7 @@ using UnityEngine;
 public class Tower : MonoBehaviour
 {
     [SerializeField] private TowerData data;
-    [SerializeField] private Transform turret;
     [SerializeField] private Transform firePoint;
-
-    [SerializeField] private float turretOffsetAngle = -90f;
 
     private CircleCollider2D _circleCollider;
     private List<Enemy> _enemiesInRange;
@@ -23,6 +20,10 @@ public class Tower : MonoBehaviour
 
     public bool IsUpgraded => isUpgraded;
 
+    [Header("升级外观")]
+    [Tooltip("升级后要替换的新贴图（留空则不换图）")]
+    [SerializeField] private Sprite upgradedSprite;
+
     private void OnEnable()
     {
         Enemy.OnEnemyDestroyed += HandleEnemyDestroyed;
@@ -35,11 +36,6 @@ public class Tower : MonoBehaviour
 
     private void Start()
     {
-        if (turret == null)
-        {
-            turret = transform;
-        }
-
         if (firePoint == null)
         {
             firePoint = transform;
@@ -50,8 +46,6 @@ public class Tower : MonoBehaviour
         _enemiesInRange = new List<Enemy>();
         _projectilePool = GetComponent<ObjectPooler>();
 
-        // 【修改】只有场景里手动摆放、Inspector 已配好 data 的炮塔才在这里初始化
-        // 运行时 Instantiate 的炮塔由 Platform 调用 Initialize() 来初始化
         if (data != null)
         {
             InitRuntimeStats();
@@ -59,15 +53,12 @@ public class Tower : MonoBehaviour
         }
         else
         {
-            // 等 Initialize 被调用后再设置
             _shootTimer = 0f;
         }
     }
 
-    /// <summary>用 TowerData 初始化运行时数值</summary>
     private void InitRuntimeStats()
     {
-        // 【新增】null 保护，防止 data 未注入时崩溃
         if (data == null)
         {
             Debug.LogError("Tower.InitRuntimeStats：data 为空，跳过初始化喵！");
@@ -84,7 +75,6 @@ public class Tower : MonoBehaviour
         }
     }
 
-    /// <summary>由 Platform 在 Instantiate 之后调用</summary>
     public void Initialize(TowerData newData)
     {
         if (newData != null)
@@ -92,7 +82,6 @@ public class Tower : MonoBehaviour
             data = newData;
         }
 
-        // 【修改】Start 可能还没跑，这里要确保组件引用已就绪
         if (_circleCollider == null)
         {
             _circleCollider = GetComponent<CircleCollider2D>();
@@ -114,7 +103,6 @@ public class Tower : MonoBehaviour
         _shootTimer = _currentShootInterval;
     }
 
-    /// <summary>升级：伤害翻倍、射速翻倍，只能升一次</summary>
     public bool Upgrade(TowerData upgradeData)
     {
         if (isUpgraded)
@@ -134,17 +122,32 @@ public class Tower : MonoBehaviour
 
         isUpgraded = true;
 
+        ApplyUpgradeVisuals();
+
         Debug.Log($"升级完成！伤害 {_currentDamage}，射击间隔 {_currentShootInterval} 喵~");
         return true;
     }
 
+    private void ApplyUpgradeVisuals()
+    {
+        if (upgradedSprite != null)
+        {
+            SpriteRenderer sr = GetComponent<SpriteRenderer>();
+            if (sr != null)
+            {
+                sr.sprite = upgradedSprite;
+            }
+            else
+            {
+                Debug.LogWarning("Tower 身上没有 SpriteRenderer，无法换塔身贴图喵！");
+            }
+        }
+    }
+
     private void Update()
     {
-        // 【新增】data 未就绪时不执行，防止空引用
         if (data == null || _enemiesInRange == null)
             return;
-
-        UpdateTurretRotation();
 
         _shootTimer -= Time.deltaTime;
         if (_shootTimer <= 0)
@@ -152,22 +155,6 @@ public class Tower : MonoBehaviour
             _shootTimer = _currentShootInterval;
             Shoot();
         }
-    }
-
-    private void UpdateTurretRotation()
-    {
-        if (turret == null) return;
-
-        Enemy target = GetTarget();
-        if (target == null) return;
-
-        Vector2 direction = (Vector2)target.transform.position - (Vector2)turret.position;
-
-        if (direction == Vector2.zero) return;
-
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + turretOffsetAngle;
-
-        turret.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     private Enemy GetTarget()
@@ -238,5 +225,4 @@ public class Tower : MonoBehaviour
             _enemiesInRange.Remove(enemy);
         }
     }
-    
 }

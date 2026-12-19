@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 390f062b8af6b2540be90d2795b0e720, type: 3}
   m_Name: Boss
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  lives: 100
+  lives: 250
   speed: 1
   damage: 100
   resourceReward: 100
